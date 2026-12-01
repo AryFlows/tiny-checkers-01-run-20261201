@@ -7,8 +7,8 @@ A checkers engine in 4 KB of Python for make.fun's tiny-checkers-01-run-20261201
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/AryFlows/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
 `main.py` is the whole engine: alpha-beta search with iterative deepening
-to a fixed node budget (16,000 nodes in the middlegame, 22,000 in the
-endgame, max depth 14), principal-variation search, a transposition table
+to a fixed node budget (12,000 nodes in the middlegame, 16,000 in the
+endgame, max depth 12), principal-variation search, a transposition table
 kept across the moves of a trial, killer-move ordering, capture-first move
 ordering and quiescence through forced captures. Material plus piece-square
 evaluation (man 100, king 300). Deterministic: no clock, no unseeded
