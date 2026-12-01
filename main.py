@@ -52,7 +52,8 @@ def ev(b,sd):
    t+=v if p>0 else-v
  return t*sd
 TT={}
-Nn=[0];Bd=[10000]
+KL=[[0,0] for _ in range(128)]
+Nn=[0];Bd=[11000]
 class X(Exception):pass
 def S(b,sd,d,a,be,pl):
  Nn[0]+=1
@@ -72,7 +73,9 @@ def S(b,sd,d,a,be,pl):
   a=max(a,v)
   if a>=be:return v
  else:v=-99999
- mv.sort(key=lambda m:(m!=tm,-len(m[1]),-(m[0][-1]//4 in(0,7))))
+ if len(mv)>1:
+  kl=KL[pl] if pl<128 else(0,0)
+  mv.sort(key=lambda m:(m!=tm,m not in kl,-len(m[1])))
  bm=mv[0];n=0
  for m in mv:
   nb=b[:];p=nb[m[0][0]];nb[m[0][0]]=0
@@ -86,7 +89,11 @@ def S(b,sd,d,a,be,pl):
   else:w=-S(nb,-sd,d-1,-be,-a,pl+1)
   n=1
   if w>v:v=w;bm=m
-  if v>a:a=v
+  if v>a:
+   a=v
+   if not m[1] and pl<128:
+    kl=KL[pl]
+    if m!=kl[0]:kl[1]=kl[0];kl[0]=m
   if a>=be:break
  TT[k]=(d,v,bm,0 if a0<v<b0 else 1 if v>=b0 else 2)
  return v
@@ -94,7 +101,7 @@ def choose(pos,legal):
  b,sd=parse(pos);mv=G(b,sd)
  if len(mv)==1:return ms(mv[0])
  pc=sum(1 for p in b if p)
- Bd[0]=10000 if pc>14 else 22000
+ Bd[0]=11000 if pc>14 else 14000
  best=mv[0];TT.clear();Nn[0]=0
  try:
   for d in range(1,13):
