@@ -53,7 +53,7 @@ def ev(b,sd):
  return t*sd
 TT={}
 KL=[[0,0] for _ in range(128)]
-Nn=[0];Bd=[11000]
+Nn=[0];Bd=[16000]
 class X(Exception):pass
 def S(b,sd,d,a,be,pl):
  Nn[0]+=1
@@ -101,10 +101,10 @@ def choose(pos,legal):
  b,sd=parse(pos);mv=G(b,sd)
  if len(mv)==1:return ms(mv[0])
  pc=sum(1 for p in b if p)
- Bd[0]=11000 if pc>14 else 14000
+ Bd[0]=16000 if pc>14 else 22000
  best=mv[0];TT.clear();Nn[0]=0
  try:
-  for d in range(1,13):
+  for d in range(1,15):
    bv=-99999;bm=mv[0]
    for m in mv:
     nb=b[:];p=nb[m[0][0]];nb[m[0][0]]=0
