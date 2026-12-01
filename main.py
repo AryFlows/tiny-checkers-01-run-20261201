@@ -102,8 +102,7 @@ def choose(pos,legal):
  if len(mv)==1:return ms(mv[0])
  pc=sum(1 for p in b if p)
  Bd[0]=16000 if pc>14 else 22000
- if len(TT)>400000:TT.clear()
- best=mv[0];Nn[0]=0
+ best=mv[0];TT.clear();Nn[0]=0
  try:
   for d in range(1,15):
    bv=-99999;bm=mv[0]
