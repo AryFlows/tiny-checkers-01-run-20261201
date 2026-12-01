@@ -47,11 +47,12 @@ def ev(b,sd):
    if abs(p)==1:
     v+=(i//4)*5 if p>0 else(7-i//4)*5
     if i%4 in(1,2):v+=3
+    if i//4==0 if p>0 else i//4==7:v+=4
    elif i in(13,14,17,18):v+=8
    t+=v if p>0 else-v
  return t*sd
 TT={}
-Nn=[0];Bd=[8000]
+Nn=[0];Bd=[10000]
 class X(Exception):pass
 def S(b,sd,d,a,be,pl):
  Nn[0]+=1
@@ -72,15 +73,20 @@ def S(b,sd,d,a,be,pl):
   if a>=be:return v
  else:v=-99999
  mv.sort(key=lambda m:(m!=tm,-len(m[1]),-(m[0][-1]//4 in(0,7))))
- bm=mv[0]
+ bm=mv[0];n=0
  for m in mv:
   nb=b[:];p=nb[m[0][0]];nb[m[0][0]]=0
   for c in m[1]:nb[c]=0
   z=m[0][-1]
   if abs(p)==1 and(z//4==7 or z//4==0):p*=2
   nb[z]=p
-  v=max(v,-S(nb,-sd,d-1,-be,-a,pl+1))
-  if v>a:a=v;bm=m
+  if n:
+   w=-S(nb,-sd,d-1,-a-1,-a,pl+1)
+   if a<w<be:w=-S(nb,-sd,d-1,-be,-a,pl+1)
+  else:w=-S(nb,-sd,d-1,-be,-a,pl+1)
+  n=1
+  if w>v:v=w;bm=m
+  if v>a:a=v
   if a>=be:break
  TT[k]=(d,v,bm,0 if a0<v<b0 else 1 if v>=b0 else 2)
  return v
@@ -88,7 +94,7 @@ def choose(pos,legal):
  b,sd=parse(pos);mv=G(b,sd)
  if len(mv)==1:return ms(mv[0])
  pc=sum(1 for p in b if p)
- Bd[0]=8000 if pc>14 else 18000
+ Bd[0]=10000 if pc>14 else 22000
  best=mv[0];TT.clear();Nn[0]=0
  try:
   for d in range(1,13):
